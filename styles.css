@@ -1,0 +1,9 @@
+a,
+a:hover {
+  color: inherit;
+}
+@media (hover: hover) {
+  a:hover {
+    opacity: 0.7;
+  }
+}
