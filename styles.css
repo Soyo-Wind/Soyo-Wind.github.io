@@ -7,3 +7,7 @@ a:hover {
     opacity: 0.7;
   }
 }
+
+p {
+  white-space: pre-line;
+}
