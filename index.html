@@ -1,17 +1,43 @@
 <!doctype html>
 <meta charset="UTF-8"/>
-<link rel="stylesheet" href="styles.css">
-<p style="white-space: pre-line;">
-hello;
-I begin project n.
+<script>
+  const jstDate = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Tokyo",
+  }).format(new Date());
+  const redirectUrl = `https://Soyo-Wind.github.io/diary/${jstDate}.html`;
+  if (redirectUrl) {
+    window.location.replace(redirectUrl);
+  }
+</script>
+<div id="list">
 
-project n
-n11: <a href="https://github.com/Soyo-Wind/n11">https://github.com/Soyo-Wind/n11</a>
+<script>  
+    const list = document.getElementById('list');
+    const apiUrl = "https://github.com/Soyo-Wind/Soyo-Wind.github.io/contents/diary";
 
-P.S.
-スペルミス恥ずかしい...
+    fetch(apiUrl)
+      .then(response => {
+        if (!response.ok) throw new Error('フォルダの取得に失敗しました');
+        return response.json();
+      })
+      .then(data => {
+        list.innerHTML = ''; // 「読み込み中...」を消去
 
-Wrote in 2026-12-2
-Edited in 2026-12-2
-Edited in 2026-12-2
-</p>
+        data.forEach(item => {
+          if (item.type === 'file') {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            
+            // GitHub Pages上の実際のファイルパスへリンク
+            a.href = folderPath ? `./${folderPath}/${item.name}` : `./${item.name}`;
+            a.textContent = item.name;
+            
+            li.appendChild(a);
+            list.appendChild(li);
+          }
+        });
+      })
+      .catch(error => {
+        document.getElementById('file-list').textContent = 'エラー: ' + error.message;
+      });
+</script>
