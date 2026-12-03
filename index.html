@@ -13,28 +13,10 @@
     });
 </script>
 
-<div id="list"></div>
-
-<script>  
-  const list = document.getElementById('list');
-  const apiUrl = "https://github.com";
-
-  fetch(apiUrl)
-    .then(response => {
-      if (!response.ok) throw new Error('フォルダの取得に失敗しました');
-      return response.json();
-    })
-    .then(data => {
-      data.forEach(item => {
-        if (item.type === 'file') {
-          const a = document.createElement('a');        
-          a.href = `/diary/${item.name}`;
-          a.textContent = item.name;
-          list.appendChild(a);
-        }
-      });
-    })
-    .catch(error => {
-      list.textContent = 'エラー: ' + error.message;
-    });
-</script>
+<div id="list">
+    {% for page in site.pages %}
+    {% if page.path contains 'diary/' and page.name != 'index.html' %}
+      <a href="{{ page.url | relative_url }}">{{ page.name }}</a>
+    {% endif %}
+  {% endfor %}
+</div>
