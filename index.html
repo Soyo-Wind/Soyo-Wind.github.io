@@ -4,10 +4,12 @@
   const jstDate = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Asia/Tokyo",
   }).format(new Date());
-  const redirectUrl = `https://Soyo-Wind.github.io/diary/${jstDate}.html`;
-  if (redirectUrl) {
-    window.location.replace(redirectUrl);
-  }
+  const redirectUrl = `/diary/${jstDate}.html`;
+  fetch(redirectUrl, { method: 'HEAD' })
+    .then((res) => {
+      if (res.ok) {
+        location.href = redirectUrl;
+    });
 </script>
 <div id="list">
 
@@ -21,8 +23,6 @@
         return response.json();
       })
       .then(data => {
-        list.innerHTML = ''; // 「読み込み中...」を消去
-
         data.forEach(item => {
           if (item.type === 'file') {
             const li = document.createElement('li');
