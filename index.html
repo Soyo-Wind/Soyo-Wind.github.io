@@ -2,20 +2,7 @@
 ---
 <!doctype html>
 <meta charset="UTF-8"/>
-<script>
-  const jstDate = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Tokyo",
-  }).format(new Date());
-  const redirectUrl = `/diary/${jstDate}.html`;
-  fetch(redirectUrl, { method: 'HEAD' })
-    .then((res) => {
-      if (res.ok) {
-        location.href = redirectUrl;
-      }
-    });
-</script>
-
-<p>past list</p>
+<p>list</p>
 <div id="list">
   {% for file in site.static_files %}
     {% if file.path contains '/diary/' and file.extname == '.html' %}
