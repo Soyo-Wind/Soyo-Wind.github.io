@@ -9,35 +9,32 @@
     .then((res) => {
       if (res.ok) {
         location.href = redirectUrl;
+      }
     });
 </script>
-<div id="list">
+
+<div id="list"></div>
 
 <script>  
-    const list = document.getElementById('list');
-    const apiUrl = "https://github.com/Soyo-Wind/Soyo-Wind.github.io/contents/diary";
+  const list = document.getElementById('list');
+  const apiUrl = "https://github.com";
 
-    fetch(apiUrl)
-      .then(response => {
-        if (!response.ok) throw new Error('フォルダの取得に失敗しました');
-        return response.json();
-      })
-      .then(data => {
-        data.forEach(item => {
-          if (item.type === 'file') {
-            const li = document.createElement('li');
-            const a = document.createElement('a');
-            
-            // GitHub Pages上の実際のファイルパスへリンク
-            a.href = folderPath ? `./${folderPath}/${item.name}` : `./${item.name}`;
-            a.textContent = item.name;
-            
-            li.appendChild(a);
-            list.appendChild(li);
-          }
-        });
-      })
-      .catch(error => {
-        document.getElementById('file-list').textContent = 'エラー: ' + error.message;
+  fetch(apiUrl)
+    .then(response => {
+      if (!response.ok) throw new Error('フォルダの取得に失敗しました');
+      return response.json();
+    })
+    .then(data => {
+      data.forEach(item => {
+        if (item.type === 'file') {
+          const a = document.createElement('a');        
+          a.href = `/diary/${item.name}`;
+          a.textContent = item.name;
+          list.appendChild(a);
+        }
       });
+    })
+    .catch(error => {
+      list.textContent = 'エラー: ' + error.message;
+    });
 </script>
