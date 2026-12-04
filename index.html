@@ -2,7 +2,6 @@
 ---
 <!doctype html>
 <meta charset="UTF-8"/>
-<p>list</p>
 <div id="list">
   {% for file in site.static_files %}
     {% if file.path contains '/diary/' and file.extname == '.html' %}

@@ -11,3 +11,7 @@ a:hover {
 p {
   white-space: pre-line;
 }
+
+body {
+  font-size: 1.4em;
+}
